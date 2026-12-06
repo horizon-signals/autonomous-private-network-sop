@@ -3,7 +3,7 @@
 
 # Autonomous Private Network: Open Source SOP
 
-**v1.1.7 · December 2026 · last updated Dec 6, 2026** · free and open
+**v1.1.8 · December 2026 · last updated Dec 6, 2026** · free and open
 
 <a id="part-1"></a>
 ## Part 1 · For humans
@@ -87,7 +87,7 @@ Keep the safety controls in Part 2. Read what your agent proposes before you app
 ## Part 2 · For your AI agent (machine spec)
 
 ```text
-DOC      Autonomous Private Network: Open Source SOP v1.1.7 (Dec 6, 2026)
+DOC      Autonomous Private Network: Open Source SOP v1.1.8 (Dec 6, 2026)
 AUDIENCE Any capable AI agent operating for ONE human ("owner"), not a specific product. Keywords MUST/SHOULD/MAY per RFC 2119.
 REQUIRE  You can run commands, read/write files, reach the owner's devices, and schedule jobs. Chat-only agents: plan and guide; do not claim you can operate devices.
 GOAL     Build and run the owner's APN: PERSON model + HARNESS graph + OPTIMIZATION loop.

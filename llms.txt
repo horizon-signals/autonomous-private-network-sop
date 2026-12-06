@@ -1,6 +1,6 @@
 # Autonomous Private Network: Open Source SOP
 
-> Free, open SOP for building an Autonomous Private Network (APN): an AI agent's complete awareness of one person (needs, location, device in hand), the harness of hardware and software around them (devices, connections, routes, limits, capacities, live state), and the autonomous loop that repairs and improves that harness. Brand-neutral and engine-agnostic. Version 1.1.7, updated Dec 6, 2026. Provided as is, no warranty; use at your own risk; only on devices the owner owns or has permission to control.
+> Free, open SOP for building an Autonomous Private Network (APN): an AI agent's complete awareness of one person (needs, location, device in hand), the harness of hardware and software around them (devices, connections, routes, limits, capacities, live state), and the autonomous loop that repairs and improves that harness. Brand-neutral and engine-agnostic. Version 1.1.8, updated Dec 6, 2026. Provided as is, no warranty; use at your own risk; only on devices the owner owns or has permission to control.
 
 Base URL: https://apn.heirloom.run/
 

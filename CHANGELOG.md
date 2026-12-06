@@ -4,6 +4,7 @@
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.8 | Dec 6, 2026 | Public release of this repository and the website. The site footer What's new link points here. Matches the website (v1.1.8). |
 | 1.1.7 | Dec 6, 2026 | Changelog lives in this file and on the website at /changelog (a quiet "What's new" footer link). It is no longer on the main SOP page. Tagline is now "All the tools in one place." Matches the website (v1.1.7). |
 | 1.1.6 | Dec 6, 2026 | SOP update: hero intro is one sentence with a click-here link that opens Connect Your AI; "The APN is yours. All of it is yours,"; added a short how-to for sending a voice note from a mouse or tablet button. Matches the website (v1.1.6). |
 | 1.1.5 | Dec 6, 2026 | SOP update: tagline "Your voice, your choice."; removed the "real results, anonymized" section; "Your settings, fully adjustable" replaces "Your constraints, honored." Matches the website (v1.1.5). |
@@ -11,10 +12,11 @@
 
 ## SOP
 
-The SOP is a living document. The website and its downloads regenerate from the public source whenever that source changes. Same link, always the latest version. The version history is on this page and at /changelog on the site.
+The SOP is a living document. The website and its downloads regenerate from the public source whenever that source changes. Same link, always the latest version. The version history is in this file.
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.8 | Dec 6, 2026 | Public release. The What's new footer link points to the public repository changelog. |
 | 1.1.7 | Dec 6, 2026 | Changelog moved off the main SOP page to a separate What's new page. A quiet footer link points there. Tagline is now "All the tools in one place." |
 | 1.1.6 | Dec 6, 2026 | Hero intro is one sentence, ending with a click-here link that opens Connect Your AI. The line "The APN is yours. Free. All of it." now reads "The APN is yours. All of it is yours,". Added a short how-to for sending a voice note from a mouse or tablet button. |
 | 1.1.5 | Dec 6, 2026 | Tagline is now "Your voice, your choice." Visible preview banner removed (the page stays unlisted until a public release). Solid purple in place of color gradients. Connect Your AI motion is purple only. Removed the "real results, anonymized" section. "Your settings, fully adjustable" replaces "Your constraints, honored." |
