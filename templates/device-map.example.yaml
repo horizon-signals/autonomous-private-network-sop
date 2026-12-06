@@ -1,0 +1,82 @@
+# Example APN device map. Copy this file to a private working copy and fill
+# in the placeholders. Keep secrets out: paths only, never keys or tokens.
+# Real hostnames, mesh names, addresses, and serials belong only in your
+# private map, never in a public fork.
+#
+# Kinds used here: computer, phone, tablet, server.
+# See SOP.md section 2.2.2 for the full schema.
+
+version: 1
+policies:
+  secrets: "paths only"
+  reboots: "never without approval"
+  blackouts: ["22:00-07:00"]
+
+devices:
+  computer-1:
+    name: "Main computer"
+    kind: computer
+    os: "<os/version>"
+    mesh: {name: "<MESH-NAME>"}
+    nics: ["ethernet", "wifi"]
+    power: "AC"
+    routes:
+      - {rank: 1, how: "remote command line over the mesh", needs: [mesh_up, host_awake]}
+    roles: ["control host", "status probe"]
+    capacities: {disk_free_gb: 100, ram_gb: 16, displays: 1}
+    limits: ["do not reboot without approval", "hands-off while the owner is using it"]
+    connects_to: [phone-1, tablet-1, server-1]
+    gate: {app: "<switch app id>", default: ON}
+    verified: "<date> <test that proved the route>"
+
+  phone-1:
+    name: "Primary phone"
+    kind: phone
+    os: "<os/version>"
+    mesh: {name: "<MESH-NAME>"}
+    nics: ["wifi", "cellular", "usb-ethernet"]
+    power: "battery / charge cable"
+    routes:
+      - {rank: 1, how: "debug bridge via computer-1 USB cable", needs: [computer-1_up, cable]}
+      - {rank: 2, how: "debug bridge over the mesh, fixed port", needs: [mesh_up, debug_on]}
+    roles: ["messages", "codes"]
+    capacities: {disk_free_gb: 16, ram_gb: 6, displays: 1}
+    limits:
+      - "radios may be off; prefer the cable route"
+      - "remote control only when the owner is home, if that rule is set"
+    connects_to: [computer-1]
+    gate: {app: "<switch app id>", default: ON}
+    verified: "<date> <test that proved the route>"
+
+  tablet-1:
+    name: "Tablet"
+    kind: tablet
+    os: "<os/version>"
+    mesh: {name: "<MESH-NAME>"}
+    nics: ["wifi", "usb-ethernet"]
+    power: "battery / charge cable"
+    routes:
+      - {rank: 1, how: "debug bridge over the mesh, fixed port", needs: [mesh_up, debug_on]}
+      - {rank: 2, how: "debug bridge via computer-1 USB cable", needs: [computer-1_up, cable]}
+    roles: ["owner-facing screen", "voice input"]
+    capacities: {disk_free_gb: 32, ram_gb: 8, displays: 1}
+    limits: ["some tablets drop USB-ethernet after a short stall; keep a fallback route"]
+    connects_to: [computer-1]
+    gate: {app: "<switch app id>", default: ON}
+    verified: "<date> <test that proved the route>"
+
+  server-1:
+    name: "Always-on server"
+    kind: server
+    os: "<os/version>"
+    mesh: {name: "<MESH-NAME>"}
+    nics: ["ethernet"]
+    power: "AC"
+    routes:
+      - {rank: 1, how: "remote command line over the mesh", needs: [mesh_up]}
+    roles: ["mirrors", "watchdogs", "approval notifications"]
+    capacities: {disk_free_gb: 200, ram_gb: 8, displays: 0}
+    limits: ["do not reboot without approval"]
+    connects_to: [computer-1]
+    gate: {app: "<switch app id>", default: ON}
+    verified: "<date> <test that proved the route>"

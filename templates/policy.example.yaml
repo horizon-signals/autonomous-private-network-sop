@@ -1,0 +1,56 @@
+# Example APN access policy: the discretion dial plus allow / ask / deny rules.
+# Copy to a private working copy. Default is deny. First match wins.
+# See SOP.md Part 1 (discretion dial) and sections 2.2.1, 2.9, and Step 4.
+
+version: 1
+
+# 0 observe | 1 advise | 2 assist | 3 delegate | 4 autonomous
+discretion:
+  default: 2
+  per_scope:
+    computer-1: 3
+    phone-1:
+      home: 3
+      away: 1
+    tablet-1:
+      home: 2
+      away: 0
+    server-1: 3
+    email: confirm_send
+    messages: confirm_each
+    purchases: confirm
+    deletes: confirm
+    banking_apps: excluded
+
+# "allow" — the agent may do this unattended (still log it)
+# "ask"   — the agent must get an explicit yes for this exact action
+# "deny"  — the agent must refuse
+rules:
+  - id: DENY-SECRETS
+    action: deny
+    when: {class: [read_secret, print_secret, type_password]}
+  - id: DENY-EXCLUDED
+    action: deny
+    when: {class: [banking, password_manager]}
+  - id: DENY-EXPOSE
+    action: deny
+    when: {class: [port_forward, public_tunnel, internet_expose]}
+  - id: ASK-EXTERNAL
+    action: ask
+    when: {class: [send, post, buy, delete, share]}
+  - id: ASK-STRUCTURAL
+    action: ask
+    when: {class: [reboot, account_change, new_host, new_permission, structural_change]}
+  - id: ALLOW-READ
+    action: allow
+    when: {class: [status_read, log_read]}
+  - id: ALLOW-ROUTINE
+    action: allow
+    when:
+      class: [routine_maintain]
+      discretion_at_least: 3
+      hands_on: false
+      gate: ON
+  - id: DEFAULT
+    action: deny
+    when: {any: true}

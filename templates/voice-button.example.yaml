@@ -1,0 +1,25 @@
+# Generic voice-button map. Bind these actions to whatever physical button,
+# keyboard shortcut, or on-screen control you already have.
+# No device identifiers or secrets belong here.
+#
+# Typical flow:
+#   1. Hold (and optionally scroll) to choose which agent receives the next message.
+#   2. Speak while holding; release to send the transcript to that agent.
+#   3. Double-press to jump visually to that agent's conversation.
+#
+# Put any local open-command in an untracked overlay, not in a public fork.
+
+version: 1
+current_agent: assistant
+
+agents:
+  - id: assistant
+    label: "your AI agent"
+    open_command: "<YOUR_OPEN_CHAT_COMMAND>"
+
+actions:
+  hold: start_voice_capture
+  release: send_transcript_to_current_agent
+  hold_and_scroll: cycle_agent
+  double_press: open_current_agent_chat
+  single_press: ignore

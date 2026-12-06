@@ -1,0 +1,50 @@
+# Example deterministic rule table. First match wins per device.
+# Copy to a private working copy and extend only after review (see SOP.md 2.2.4 and 2.7).
+# Device ids here match device-map.example.yaml.
+
+version: 1
+rules:
+  - id: R1
+    state: "device hands-on, or the agent is already acting on it"
+    who: self
+    action: "read-only until clear"
+  - id: R2
+    state: "phone or tablet is on the control-host USB cable"
+    who: self
+    action: "use the cable route; works with radios off"
+  - id: R3
+    state: "device offline on all routes, owner away"
+    who: self
+    action: "queue the job; retry when back; never ask to enable radios"
+  - id: R4
+    state: "radios off on the owner's code-receiving phone"
+    who: self
+    action: "route codes to another channel, or defer and tell the owner"
+  - id: R5
+    state: "ethernet adapter looks frozen (receive rising, transmit flat across two probes)"
+    who: self_or_ask
+    action: "switch route; ask once to replug the ethernet cable if it is needed now"
+  - id: R6
+    state: "device reachable on the mesh but the debug port is closed"
+    who: self
+    action: "try port discovery; else queue until the owner is home"
+  - id: R7
+    state: "battery at or below 15 percent and not charging"
+    who: ask
+    action: "ask to plug in the device only if it will be needed in the next hours"
+  - id: R8
+    state: "control host remote command line is down"
+    who: self
+    action: "restart the local mesh client, retry a few times, then ask if the computer is on and awake"
+  - id: R9
+    state: "gate OFF"
+    who: self
+    action: "hands off; re-enable only on the owner's explicit words"
+  - id: R10
+    state: "owner away"
+    who: self
+    action: "any ask for a home-only device becomes queue until home"
+  - id: R11
+    state: "probe state is older than three intervals"
+    who: self
+    action: "treat all devices as unknown; re-run the probe before acting"

@@ -1,0 +1,21 @@
+# Changelog
+
+## Repository
+
+| Version | Date | Changes |
+|---|---|---|
+| 1.1.4 | Dec 6, 2026 | First repository release: the v1.1.4 SOP, an agent index (`llms.txt`), and starter templates (device map, read-only status checks, policy / rule table, approval notification, voice button). |
+
+## SOP
+
+The SOP is a living document. The website and its downloads regenerate from the public source whenever that source changes. Same link, always the latest version.
+
+| Version | Date | Changes |
+|---|---|---|
+| 1.1.4 | Dec 6, 2026 | Link previews: added share-card (Open Graph/Twitter) tags with a preview image, plus favicon and app icons. Fixed two wording slips in the reference. Gemini link now copies the starter prompt (it has no prefill link). Accessibility: skip link, labelled navigation, visible keyboard focus; the header no longer sticks on small phones. |
+| 1.1.3 | Dec 6, 2026 | Web page: Connect Your AI section restyled to match the dark page palette, with a gentle motion on the button. |
+| 1.1.2 | Dec 6, 2026 | Web page: added a Connect Your AI button near the top. It opens a two-column panel — LLMs on the left, AI agents on the right — each linking to that product's official start or download page, so you can hand this SOP to your assistant or start an AI agent. |
+| 1.1.1 | Dec 5, 2026 | Canonical URL is https://apn.heirloom.run (the previous workers.dev address still works and redirects here). Added gotcha: having internet is not the same as being reachable — some phones only allow wireless debugging on Wi-Fi even when wired ethernet works; set a fixed debug port once over USB, which then works over any network until a restart. |
+| 1.1 | Dec 5, 2026 | Brand-neutral and engine-agnostic. Product and brand names replaced with general terms (phone, tablet, computer, e-ink, mesh VPN, device debug bridge, AI agent). Written for any capable AI agent, with a "What your agent needs" section. Stronger as-is / use-at-your-own-risk disclaimer; only devices you own or have permission to control. Added: proven-routes playbook (2 tries then switch; anonymized 11-retry story), server-first mirrors (secrets excluded, private-key tripwire, last-OK stamp, presence check independent of the main computer, scripts wake the agent only on change), credit hygiene, and gotchas (airplane mode, contacts by ID not name, one unlocked session, field focus, target-mismatch refuse). |
+| 1.0 | Dec 5, 2026 | First open-source preview. Human guide, full agent SOP, reference implementation. |
+| 0.9 | Dec 4, 2026 | Internal setup guide (mesh VPN, SSH, e-ink viewer, phone toggle, fixed-port debug bridge, backups, troubleshooting). Became Part 3 of v1.0. |
