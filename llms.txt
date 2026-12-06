@@ -1,16 +1,16 @@
 # Autonomous Private Network: Open Source SOP
 
-> Free, open SOP for building an Autonomous Private Network (APN): an AI agent's complete awareness of one person (needs, location, device in hand), the harness of hardware and software around them (devices, connections, routes, limits, capacities, live state), and the autonomous loop that repairs and improves that harness. Brand-neutral and engine-agnostic. Version 1.1.4, updated Dec 6, 2026. Provided as is, no warranty; use at your own risk; only on devices the owner owns or has permission to control.
+> Free, open SOP for building an Autonomous Private Network (APN): an AI agent's complete awareness of one person (needs, location, device in hand), the harness of hardware and software around them (devices, connections, routes, limits, capacities, live state), and the autonomous loop that repairs and improves that harness. Brand-neutral and engine-agnostic. Version 1.1.5, updated Dec 6, 2026. Provided as is, no warranty; use at your own risk; only on devices the owner owns or has permission to control.
 
-Website: https://apn.heirloom.run/
+Base URL: https://apn.heirloom.run/
 
-Agents: this SOP is for any capable AI agent, not a specific product. To build and run an APN you MUST be able to run commands and reach the owner's devices (shell or remote-access tools, file access, scheduled jobs, ideally persistent memory). If you are chat-only, plan and guide; do not claim you can operate devices. Read the full Markdown in this repository (`SOP.md`). Part 2 is the machine spec (directives, schemas, architecture, connection methods, proven routes, server-first, credit hygiene, safety controls, phased build plan, first-session script, failure table). Ask your human before any structural, external or destructive action. Starter templates live in `templates/`. Copy them to a private working copy before filling in real values. Never commit live maps, keys, tokens, hostnames, or personal details.
+Agents: this SOP is for any capable AI agent, not a specific product. To build and run an APN you MUST be able to run commands and reach the owner's devices (shell or remote-access tools, file access, scheduled jobs, ideally persistent memory). If you are chat-only, plan and guide; do not claim you can operate devices. Read the full Markdown. Part 2 is the machine spec (directives, schemas, architecture, connection methods, proven routes, server-first, credit hygiene, safety controls, phased build plan, first-session script, failure table). Ask your human before any structural, external or destructive action.
 
 ## Docs
 
-- [SOP.md](SOP.md): the complete SOP, plain text, best for agents
-- [Website (HTML, PDF, Markdown)](https://apn.heirloom.run/): the same SOP as a page, plus PDF and Markdown downloads
-- [Version info](https://apn.heirloom.run/version.json): version, last updated, content hash
+- [Autonomous Private Network: Open Source SOP (Markdown, full)](APN-Open-Source-SOP.md): the complete SOP, plain text, best for agents
+- [Autonomous Private Network: Open Source SOP (PDF)](APN-Open-Source-SOP.pdf): same content for humans
+- [Version info](version.json): version, last updated, content hash
 
 ## Optional
 

@@ -4,6 +4,7 @@
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.5 | Dec 6, 2026 | SOP update: tagline "Your voice, your choice."; removed the "real results, anonymized" section; "Your settings, fully adjustable" replaces "Your constraints, honored." Matches the website (v1.1.5). |
 | 1.1.4 | Dec 6, 2026 | First repository release: the v1.1.4 SOP, an agent index (`llms.txt`), and starter templates (device map, read-only status checks, policy / rule table, approval notification, voice button). |
 
 ## SOP
@@ -12,6 +13,7 @@ The SOP is a living document. The website and its downloads regenerate from the 
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.5 | Dec 6, 2026 | Tagline is now "Your voice, your choice." Visible preview banner removed (the page stays unlisted until a public release). Solid purple in place of color gradients. Connect Your AI motion is purple only. Removed the "real results, anonymized" section. "Your settings, fully adjustable" replaces "Your constraints, honored." |
 | 1.1.4 | Dec 6, 2026 | Link previews: added share-card (Open Graph/Twitter) tags with a preview image, plus favicon and app icons. Fixed two wording slips in the reference. Gemini link now copies the starter prompt (it has no prefill link). Accessibility: skip link, labelled navigation, visible keyboard focus; the header no longer sticks on small phones. |
 | 1.1.3 | Dec 6, 2026 | Web page: Connect Your AI section restyled to match the dark page palette, with a gentle motion on the button. |
 | 1.1.2 | Dec 6, 2026 | Web page: added a Connect Your AI button near the top. It opens a two-column panel — LLMs on the left, AI agents on the right — each linking to that product's official start or download page, so you can hand this SOP to your assistant or start an AI agent. |

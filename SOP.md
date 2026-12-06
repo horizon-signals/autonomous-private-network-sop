@@ -3,12 +3,12 @@
 
 # Autonomous Private Network: Open Source SOP
 
-**v1.1.4 · December 2026 · last updated Dec 6, 2026** · free and open · [Changelog](#changelog)
+**v1.1.5 · December 2026 · last updated Dec 6, 2026** · free and open · [Changelog](#changelog)
 
 <a id="part-1"></a>
 ## Part 1 · For humans
 
-### Your devices. One mind. Your voice.
+### Your voice, your choice.
 
 An **APN** turns every computer, phone, tablet and screen you own into one private network that your AI assistant **knows, runs and keeps improving** for you.
 
@@ -22,22 +22,12 @@ You talk. It acts. Across all of it.
 | **2 · It knows your harness** | Every device, what's plugged into what, how to reach each one, what each one can't do. |
 | **3 · It gets better on its own** | Every failure becomes a lesson. Every lesson becomes a rule. It repairs, learns, tightens. |
 
-### What it feels like (real results, anonymized)
-
-- Lying back with an e-ink tablet, you say *"reply yes, I'll be there."* The assistant drafts it, reads it back, you say *"send."* Done. Your phone is across the room in airplane mode.
-- Your phone has its radios off. It's plugged into a laptop by USB. The assistant still runs it, through the laptop.
-- Your tablet's USB-ethernet adapter freezes every ~30 seconds. The assistant notices, routes around it, and asks you for one thing only: *"replug the ethernet cable."*
-- A login code goes to a phone you're not holding. The assistant relays it. You never touch that phone.
-- A bug in your own software miscounts a "cancel requested" as "done." The assistant finds it, fixes it, ships the fix to every machine, and writes the lesson down so it never recurs.
-- Every night: encrypted backups to two machines, restore-tested. If the assistant's computer vanished tomorrow, a takeover guide brings everything back.
-- You never see the map. **It knows the map, and tells you what to do, when.**
-
 ### What it enables
 
 - Run all your devices **by voice, from one tablet.**
 - **Private:** an encrypted mesh. Nothing opened to the internet.
 - **Hands-off by default:** it won't touch a device you're using.
-- **Your constraints, honored:** low radio, quiet hours, home-only control, whatever you set.
+- **Your settings, fully adjustable:** low radio, quiet hours, home-only control — add or tune whatever you want.
 - **Self-healing:** watchdogs restart only what broke, and log it.
 - **Undo for everything:** every change has a backup and a one-line undo.
 
@@ -88,7 +78,7 @@ Keep the safety controls in Part 2. Read what your agent proposes before you app
 ## Part 2 · For your AI agent (machine spec)
 
 ```text
-DOC      Autonomous Private Network: Open Source SOP v1.1.4 (Dec 6, 2026)
+DOC      Autonomous Private Network: Open Source SOP v1.1.5 (Dec 6, 2026)
 AUDIENCE Any capable AI agent operating for ONE human ("owner"), not a specific product. Keywords MUST/SHOULD/MAY per RFC 2119.
 REQUIRE  You can run commands, read/write files, reach the owner's devices, and schedule jobs. Chat-only agents: plan and guide; do not claim you can operate devices.
 GOAL     Build and run the owner's APN: PERSON model + HARNESS graph + OPTIMIZATION loop.
@@ -881,6 +871,7 @@ This is a living document: the page and both downloads regenerate automatically 
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.5 | Dec 6, 2026 | Tagline is now "Your voice, your choice." Visible preview banner removed (the page stays unlisted until a public release). Solid purple in place of color gradients. Connect Your AI motion is purple only. Removed the "real results, anonymized" section. "Your settings, fully adjustable" replaces "Your constraints, honored." |
 | 1.1.4 | Dec 6, 2026 | Link previews: added share-card (Open Graph/Twitter) tags with a preview image, plus favicon and app icons. Fixed two wording slips in the reference. Gemini link now copies the starter prompt (it has no prefill link). Accessibility: skip link, labelled navigation, visible keyboard focus; the header no longer sticks on small phones. |
 | 1.1.3 | Dec 6, 2026 | Web page: Connect Your AI section restyled to match the dark page palette, with a gentle motion on the button. |
 | 1.1.2 | Dec 6, 2026 | Web page: added a Connect Your AI button near the top. It opens a two-column panel — LLMs on the left, AI agents on the right — each linking to that product's official start or download page, so you can hand this SOP to your assistant or start an AI agent. |
