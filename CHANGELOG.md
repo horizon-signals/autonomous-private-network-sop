@@ -4,16 +4,18 @@
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.7 | Dec 6, 2026 | Changelog lives in this file and on the website at /changelog (a quiet "What's new" footer link). It is no longer on the main SOP page. Tagline is now "All the tools in one place." Matches the website (v1.1.7). |
 | 1.1.6 | Dec 6, 2026 | SOP update: hero intro is one sentence with a click-here link that opens Connect Your AI; "The APN is yours. All of it is yours,"; added a short how-to for sending a voice note from a mouse or tablet button. Matches the website (v1.1.6). |
 | 1.1.5 | Dec 6, 2026 | SOP update: tagline "Your voice, your choice."; removed the "real results, anonymized" section; "Your settings, fully adjustable" replaces "Your constraints, honored." Matches the website (v1.1.5). |
 | 1.1.4 | Dec 6, 2026 | First repository release: the v1.1.4 SOP, an agent index (`llms.txt`), and starter templates (device map, read-only status checks, policy / rule table, approval notification, voice button). |
 
 ## SOP
 
-The SOP is a living document. The website and its downloads regenerate from the public source whenever that source changes. Same link, always the latest version.
+The SOP is a living document. The website and its downloads regenerate from the public source whenever that source changes. Same link, always the latest version. The version history is on this page and at /changelog on the site.
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.7 | Dec 6, 2026 | Changelog moved off the main SOP page to a separate What's new page. A quiet footer link points there. Tagline is now "All the tools in one place." |
 | 1.1.6 | Dec 6, 2026 | Hero intro is one sentence, ending with a click-here link that opens Connect Your AI. The line "The APN is yours. Free. All of it." now reads "The APN is yours. All of it is yours,". Added a short how-to for sending a voice note from a mouse or tablet button. |
 | 1.1.5 | Dec 6, 2026 | Tagline is now "Your voice, your choice." Visible preview banner removed (the page stays unlisted until a public release). Solid purple in place of color gradients. Connect Your AI motion is purple only. Removed the "real results, anonymized" section. "Your settings, fully adjustable" replaces "Your constraints, honored." |
 | 1.1.4 | Dec 6, 2026 | Link previews: added share-card (Open Graph/Twitter) tags with a preview image, plus favicon and app icons. Fixed two wording slips in the reference. Gemini link now copies the starter prompt (it has no prefill link). Accessibility: skip link, labelled navigation, visible keyboard focus; the header no longer sticks on small phones. |

@@ -3,12 +3,12 @@
 
 # Autonomous Private Network: Open Source SOP
 
-**v1.1.6 · December 2026 · last updated Dec 6, 2026** · free and open · [Changelog](#changelog)
+**v1.1.7 · December 2026 · last updated Dec 6, 2026** · free and open
 
 <a id="part-1"></a>
 ## Part 1 · For humans
 
-### Your voice, your choice.
+### All the tools in one place.
 
 An **APN** turns every computer, phone, tablet and screen you own into one private network your AI agent **knows, runs, and keeps improving** — read the guide yourself, or just <a href="#connect-ai" class="ai-jump">click here</a> and let your AI agent set it up for you.
 
@@ -87,7 +87,7 @@ Keep the safety controls in Part 2. Read what your agent proposes before you app
 ## Part 2 · For your AI agent (machine spec)
 
 ```text
-DOC      Autonomous Private Network: Open Source SOP v1.1.6 (Dec 6, 2026)
+DOC      Autonomous Private Network: Open Source SOP v1.1.7 (Dec 6, 2026)
 AUDIENCE Any capable AI agent operating for ONE human ("owner"), not a specific product. Keywords MUST/SHOULD/MAY per RFC 2119.
 REQUIRE  You can run commands, read/write files, reach the owner's devices, and schedule jobs. Chat-only agents: plan and guide; do not claim you can operate devices.
 GOAL     Build and run the owner's APN: PERSON model + HARNESS graph + OPTIMIZATION loop.
@@ -872,22 +872,3 @@ Do these in order. Each step has **Do**, **Verify**, and **Undo**. Your AI agent
 ---
 
 *Shared as a starting point. Adapt it to your own devices, go at your own pace, and keep it yours.*
-
----
-
-<a id="changelog"></a>
-## Changelog
-
-This is a living document: the page and both downloads regenerate automatically from the maintainer's master APN whenever the public source changes. Same link, always the latest version.
-
-| Version | Date | Changes |
-|---|---|---|
-| 1.1.6 | Dec 6, 2026 | Hero intro is one sentence, ending with a click-here link that opens Connect Your AI. The line "The APN is yours. Free. All of it." now reads "The APN is yours. All of it is yours,". Added a short how-to for sending a voice note from a mouse or tablet button. |
-| 1.1.5 | Dec 6, 2026 | Tagline is now "Your voice, your choice." Visible preview banner removed (the page stays unlisted until a public release). Solid purple in place of color gradients. Connect Your AI motion is purple only. Removed the "real results, anonymized" section. "Your settings, fully adjustable" replaces "Your constraints, honored." |
-| 1.1.4 | Dec 6, 2026 | Link previews: added share-card (Open Graph/Twitter) tags with a preview image, plus favicon and app icons. Fixed two wording slips in the reference. Gemini link now copies the starter prompt (it has no prefill link). Accessibility: skip link, labelled navigation, visible keyboard focus; the header no longer sticks on small phones. |
-| 1.1.3 | Dec 6, 2026 | Web page: Connect Your AI section restyled to match the dark page palette, with a gentle motion on the button. |
-| 1.1.2 | Dec 6, 2026 | Web page: added a Connect Your AI button near the top. It opens a two-column panel — LLMs on the left, AI agents on the right — each linking to that product's official start or download page, so you can hand this SOP to your assistant or start an AI agent. |
-| 1.1.1 | Dec 5, 2026 | Canonical URL is https://apn.heirloom.run (the previous workers.dev address still works and redirects here). Added gotcha: having internet is not the same as being reachable — some phones only allow wireless debugging on Wi-Fi even when wired ethernet works; set a fixed debug port once over USB, which then works over any network until a restart. |
-| 1.1 | Dec 5, 2026 | Brand-neutral and engine-agnostic. Product and brand names replaced with general terms (phone, tablet, computer, e-ink, mesh VPN, device debug bridge, AI agent). Written for any capable AI agent, with a "What your agent needs" section. Stronger as-is / use-at-your-own-risk disclaimer; only devices you own or have permission to control. Added: proven-routes playbook (2 tries then switch; anonymized 11-retry story), server-first mirrors (secrets excluded, private-key tripwire, last-OK stamp, presence check independent of the main computer, scripts wake the agent only on change), credit hygiene, and gotchas (airplane mode, contacts by ID not name, one unlocked session, field focus, target-mismatch refuse). |
-| 1.0 | Dec 5, 2026 | First open-source preview. Human guide, full agent SOP, reference implementation. |
-| 0.9 | Dec 4, 2026 | Internal setup guide (mesh VPN, SSH, e-ink viewer, phone toggle, fixed-port debug bridge, backups, troubleshooting). Became Part 3 of v1.0. |
