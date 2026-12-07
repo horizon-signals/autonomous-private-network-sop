@@ -16,13 +16,13 @@ An **APN** turns every computer, phone, tablet and screen you own into one priva
 
 | Layer | What it means |
 |---|---|
-| **1 · It knows you** | Where you are. Which device is in your hand. What you're allowed to be bothered with. Your rules. |
+| **1 · It knows you** | Where you are. Which device is in your hand. What you're allowed to be bothered with. |
 | **2 · It knows your harness** | Every device, what's plugged into what, how to reach each one, what each one can't do. |
 | **3 · It gets better on its own** | Every failure becomes a lesson. Every lesson becomes a rule. It repairs, learns, tightens. |
 
 ### What it enables
 
-- Run all your devices **by voice, from one tablet.**
+- Run all your devices **by voice, from wherever you are.**
 - **Private:** an encrypted mesh. Nothing opened to the internet.
 - **Hands-off by default:** it won't touch a device you're using.
 - **Your settings, fully adjustable:** low radio, quiet hours, home-only control - add or tune whatever you want.
