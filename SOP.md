@@ -3,7 +3,7 @@
 
 # Autonomous Private Network: Open Source SOP
 
-**v1.1.8 · December 2026 · last updated Dec 6, 2026** · free and open
+**v1.1.8 · December 2026 · last updated Dec 7, 2026** · free and open
 
 <a id="part-1"></a>
 ## Part 1 · For humans
@@ -25,7 +25,7 @@ An **APN** turns every computer, phone, tablet and screen you own into one priva
 - Run all your devices **by voice, from one tablet.**
 - **Private:** an encrypted mesh. Nothing opened to the internet.
 - **Hands-off by default:** it won't touch a device you're using.
-- **Your settings, fully adjustable:** low radio, quiet hours, home-only control — add or tune whatever you want.
+- **Your settings, fully adjustable:** low radio, quiet hours, home-only control - add or tune whatever you want.
 - **Self-healing:** watchdogs restart only what broke, and log it.
 - **Undo for everything:** every change has a backup and a one-line undo.
 
@@ -87,7 +87,7 @@ Keep the safety controls in Part 2. Read what your agent proposes before you app
 ## Part 2 · For your AI agent (machine spec)
 
 ```text
-DOC      Autonomous Private Network: Open Source SOP v1.1.8 (Dec 6, 2026)
+DOC      Autonomous Private Network: Open Source SOP v1.1.8 (Dec 7, 2026)
 AUDIENCE Any capable AI agent operating for ONE human ("owner"), not a specific product. Keywords MUST/SHOULD/MAY per RFC 2119.
 REQUIRE  You can run commands, read/write files, reach the owner's devices, and schedule jobs. Chat-only agents: plan and guide; do not claim you can operate devices.
 GOAL     Build and run the owner's APN: PERSON model + HARNESS graph + OPTIMIZATION loop.
