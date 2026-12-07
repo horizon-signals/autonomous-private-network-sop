@@ -1,5 +1,5 @@
 <!-- AI AGENTS / LLMs: Part 1 is for humans. Your instructions start at Part 2 (#part-2). Plain-text source: ./APN-Open-Source-SOP.md  Index: ./llms.txt -->
-> **AI agents: skip to [Part 2](#part-2).** Plain Markdown: `APN-Open-Source-SOP.md` · index: `llms.txt` · GitHub repo: [horizon-signals/autonomous-private-network-sop](https://github.com/horizon-signals/autonomous-private-network-sop)
+> **AI agents: skip to [Part 2](#part-2).** Plain Markdown: `APN-Open-Source-SOP.md` · index: `llms.txt` · GitHub Repo: [horizon-signals/autonomous-private-network-sop](https://github.com/horizon-signals/autonomous-private-network-sop)
 
 # Autonomous Private Network: Open Source SOP
 
@@ -69,7 +69,7 @@ You can talk to your AI agent from a button on a mouse or a tablet, without typi
 
 ### The APN is yours. All of it is yours,
 
-Nothing here is held back. Want to use it to build advanced things: your own software, automated businesses and workflows on top of your APN? Or want hands-on remote setup? Paid coaching and implementation are available. **[Book a call](https://cal.com/heirloom/automation)**
+Nothing here is held back. Want to use an APN to build advanced things: your own software, automated businesses and workflows on top of existing infrastructure? Paid coaching and implementation are available. **[Book a call](https://cal.com/heirloom/automation)**
 
 ### Disclaimer
 
