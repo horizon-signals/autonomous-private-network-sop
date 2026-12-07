@@ -1,5 +1,5 @@
 <!-- AI AGENTS / LLMs: Part 1 is for humans. Your instructions start at Part 2 (#part-2). Plain-text source: ./APN-Open-Source-SOP.md  Index: ./llms.txt -->
-> **AI agents: skip to [Part 2](#part-2).** Plain Markdown: `APN-Open-Source-SOP.md` · index: `llms.txt`
+> **AI agents: skip to [Part 2](#part-2).** Plain Markdown: `APN-Open-Source-SOP.md` · index: `llms.txt` · GitHub repo: [horizon-signals/autonomous-private-network-sop](https://github.com/horizon-signals/autonomous-private-network-sop)
 
 # Autonomous Private Network: Open Source SOP
 
@@ -89,6 +89,7 @@ Keep the safety controls in Part 2. Read what your agent proposes before you app
 ```text
 DOC      Autonomous Private Network: Open Source SOP v1.1.8 (Dec 7, 2026)
 AUDIENCE Any capable AI agent operating for ONE human ("owner"), not a specific product. Keywords MUST/SHOULD/MAY per RFC 2119.
+REPO     https://github.com/horizon-signals/autonomous-private-network-sop (canonical source; clone or fetch SOP.md)
 REQUIRE  You can run commands, read/write files, reach the owner's devices, and schedule jobs. Chat-only agents: plan and guide; do not claim you can operate devices.
 GOAL     Build and run the owner's APN: PERSON model + HARNESS graph + OPTIMIZATION loop.
 ORDER    2.0 contract > 2.1 model > 2.2 schemas > 2.3 architecture > 2.4 connections >
