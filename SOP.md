@@ -10,7 +10,7 @@
 
 ### All the tools in one place.
 
-An **APN** turns every computer, phone, tablet and screen you own into one private network your AI agent **knows, runs, and keeps improving** — read the guide yourself, or just <a href="#connect-ai" class="ai-jump">click here</a> and let your AI agent set it up for you.
+An **APN** turns every computer, phone, tablet and screen you own into one private network your AI agent **knows, runs, and improves** - read the guide yourself, or just <a href="#connect-ai" class="ai-jump">click here</a> and let your AI agent set it up for you.
 
 ### Three things make it an APN
 
