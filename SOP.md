@@ -72,8 +72,6 @@ You can talk to your AI agent from a button on a mouse or a tablet, without typi
 5. An on-screen indicator should show **recording**, **sending**, or **sent**, so you always know the state.
 6. If the tablet or mouse device cannot reach your AI agent on its own, deliver the note through your home computer as a fallback. Your AI agent should watch that path and tell you if a send fails.
 
-Want to use an APN to build advanced digital infrastructure? **[Book a call](https://cal.com/heirloom/automation)**
-
 ### Disclaimer
 
 This document is free and provided **as is**, with no warranty of any kind, express or implied. Use it at your own risk. You are responsible for your devices, accounts, data, setup, and for following the laws where you live.
@@ -83,6 +81,8 @@ This is not security, legal or financial advice.
 Use this only on devices and accounts you own, or that you have clear permission to control. Respect other people's privacy and consent. Do not use it to access anyone else's devices.
 
 Keep the safety controls in Part 2. Read what your agent proposes before you approve it. Start at a low dial level and turn it up as trust is earned.
+
+Want to use an APN to build advanced digital infrastructure? **[Book a call](https://cal.com/heirloom/automation)**
 
 ---
 
