@@ -4,6 +4,7 @@
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.9 | Dec 9, 2026 | SOP updated to match the website (v1.1.9): new bottom call-to-action wording, new content on texts sync, code relay, USB internet, alerts and recording. Fixed the `llms.txt` links, which pointed to files that are not in this repository. |
 | 1.1.8 | Dec 6, 2026 | Public release of this repository and the website. The site footer What's new link points here. Matches the website (v1.1.8). |
 | 1.1.7 | Dec 6, 2026 | Changelog lives in this file and on the website at /changelog (a quiet "What's new" footer link). It is no longer on the main SOP page. Tagline is now "All the tools in one place." Matches the website (v1.1.7). |
 | 1.1.6 | Dec 6, 2026 | SOP update: hero intro is one sentence with a click-here link that opens Connect Your AI; "The APN is yours. All of it is yours,"; added a short how-to for sending a voice note from a mouse or tablet button. Matches the website (v1.1.6). |
@@ -16,6 +17,7 @@ The SOP is a living document. The website and its downloads regenerate from the 
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.9 | Dec 9, 2026 | Content update, same look. Bottom call-to-action now reads "Want to use an APN to build advanced digital infrastructure?" with the Book a call link. Added what the APN now does: texts sync over cable or wireless, login-code relay with backup sources, internet over USB, alert tiers with an outside watcher, and call recording and transcription. Added a safety note on fixed debug ports and public Wi-Fi. Fixed two wording slips in the fixed-port section. |
 | 1.1.8 | Dec 6, 2026 | Public release. The What's new footer link points to the public repository changelog. |
 | 1.1.7 | Dec 6, 2026 | Changelog moved off the main SOP page to a separate What's new page. A quiet footer link points there. Tagline is now "All the tools in one place." |
 | 1.1.6 | Dec 6, 2026 | Hero intro is one sentence, ending with a click-here link that opens Connect Your AI. The line "The APN is yours. Free. All of it." now reads "The APN is yours. All of it is yours,". Added a short how-to for sending a voice note from a mouse or tablet button. |

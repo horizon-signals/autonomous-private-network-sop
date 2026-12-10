@@ -1,6 +1,6 @@
 # Autonomous Private Network: Open Source SOP
 
-> Free, open SOP for building an Autonomous Private Network (APN): an AI agent's complete awareness of one person (needs, location, device in hand), the harness of hardware and software around them (devices, connections, routes, limits, capacities, live state), and the autonomous loop that repairs and improves that harness. Brand-neutral and engine-agnostic. Version 1.1.8, updated Dec 6, 2026. Provided as is, no warranty; use at your own risk; only on devices the owner owns or has permission to control.
+> Free, open SOP for building an Autonomous Private Network (APN): an AI agent's complete awareness of one person (needs, location, device in hand), the harness of hardware and software around them (devices, connections, routes, limits, capacities, live state), and the autonomous loop that repairs and improves that harness. Brand-neutral and engine-agnostic. Version 1.1.9, updated Dec 9, 2026. Provided as is, no warranty; use at your own risk; only on devices the owner owns or has permission to control.
 
 Base URL: https://apn.heirloom.run/
 
@@ -8,9 +8,9 @@ Agents: this SOP is for any capable AI agent, not a specific product. To build a
 
 ## Docs
 
-- [Autonomous Private Network: Open Source SOP (Markdown, full)](APN-Open-Source-SOP.md): the complete SOP, plain text, best for agents
-- [Autonomous Private Network: Open Source SOP (PDF)](APN-Open-Source-SOP.pdf): same content for humans
-- [Version info](version.json): version, last updated, content hash
+- [Autonomous Private Network: Open Source SOP (Markdown, full)](https://apn.heirloom.run/APN-Open-Source-SOP.md): the complete SOP, plain text, best for agents
+- [Autonomous Private Network: Open Source SOP (PDF)](https://apn.heirloom.run/APN-Open-Source-SOP.pdf): same content for humans
+- [Version info](https://apn.heirloom.run/version.json): version, last updated, content hash
 
 ## Optional
 

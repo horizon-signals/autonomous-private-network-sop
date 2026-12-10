@@ -3,7 +3,7 @@
 
 # Autonomous Private Network: Open Source SOP
 
-**v1.1.8 · December 2026 · last updated Dec 7, 2026** · free and open
+**v1.1.9 · December 2026 · last updated Dec 9, 2026** · free and open
 
 <a id="part-1"></a>
 ## Part 1 · For humans
@@ -28,6 +28,11 @@ An **APN** turns every computer, phone, tablet and screen you own into one priva
 - **Your settings, fully adjustable:** low radio, quiet hours, home-only control - add or tune whatever you want.
 - **Self-healing:** watchdogs restart only what broke, and log it.
 - **Undo for everything:** every change has a backup and a one-line undo.
+- **Texts on every route:** your phone's texts sync to your private server over the USB cable, and over your private mesh when the phone is unplugged.
+- **Codes without touching the phone:** login codes reach your AI agent on their own, with backup paths if the phone's direct link is down.
+- **Internet over USB:** a phone plugged into your home computer can use that computer's internet, even in airplane mode.
+- **Alerts that match urgency:** urgent problems reach you right away by push and email; everything else waits for one daily summary.
+- **Calls recorded and transcribed:** calls you choose to record are saved, turned into text, and checked so you know recording really ran.
 
 ### You decide how far it goes: the discretion dial
 
@@ -67,9 +72,7 @@ You can talk to your AI agent from a button on a mouse or a tablet, without typi
 5. An on-screen indicator should show **recording**, **sending**, or **sent**, so you always know the state.
 6. If the tablet or mouse device cannot reach your AI agent on its own, deliver the note through your home computer as a fallback. Your AI agent should watch that path and tell you if a send fails.
 
-### The APN is yours. All of it is yours,
-
-Nothing here is held back. Want to use an APN to build advanced things: your own software, automated businesses and workflows on top of existing infrastructure? Paid coaching and implementation are available. **[Book a call](https://cal.com/heirloom/automation)**
+Want to use an APN to build advanced digital infrastructure? **[Book a call](https://cal.com/heirloom/automation)**
 
 ### Disclaimer
 
@@ -87,7 +90,7 @@ Keep the safety controls in Part 2. Read what your agent proposes before you app
 ## Part 2 · For your AI agent (machine spec)
 
 ```text
-DOC      Autonomous Private Network: Open Source SOP v1.1.8 (Dec 7, 2026)
+DOC      Autonomous Private Network: Open Source SOP v1.1.9 (Dec 9, 2026)
 AUDIENCE Any capable AI agent operating for ONE human ("owner"), not a specific product. Keywords MUST/SHOULD/MAY per RFC 2119.
 REPO     https://github.com/horizon-signals/autonomous-private-network-sop (canonical source; clone or fetch SOP.md)
 REQUIRE  You can run commands, read/write files, reach the owner's devices, and schedule jobs. Chat-only agents: plan and guide; do not claim you can operate devices.
@@ -321,6 +324,9 @@ Ambiguous confirm ("ok", "sure" to a different question) = NOT a confirm. Declin
 - A small listener on the code-receiving phone (or the agent's own inbox) forwards **only messages matching code patterns from expected senders** to a private channel the agent reads. Short retention; never logged in plaintext; never echoed to chat.
 - If the code phone has radios off (owner constraint), prefer email or an authenticator; else defer and tell the owner the one step ("turn the phone's radio on for one minute"), their call.
 - Supervisor restarts a hung relay. Alert if no heartbeat for 10 min.
+- **Backup code sources.** If the direct read of the code phone fails or comes back empty, fall back in order: a private copy of the phone's texts on the always-on server, then a forwarded copy of the text on another of the owner's devices, then a direct push from a small app on the code phone. Keep the sender rules on every path. Mark each code as sent before posting, so a code that arrives through two paths is posted once.
+- **Sender rules.** Codes from the owner's trusted senders always pass. Codes from other senders pass only if a known requester asked for a code shortly before the text arrived. Otherwise hold the code and log only the sender and time.
+- **Readiness.** Do not reply "I'm around" until the code phone is confirmed reachable.
 
 <a id="s2-7"></a>
 ### 2.7 Optimization loop (self-repair and learning)
@@ -661,11 +667,11 @@ The phone's wireless developer debugging is usually buried in developer settings
 
 Wireless debugging picks a **random port** each time it turns on, which is hard to reach remotely. The reliable trick:
 
-1. With the phone on **USB** to a computer that has the debug-bridge tools (and USB debugging allowed for that computer), run open a fixed debug port (`<FIXED-PORT>`). The phone now also listens for debug bridge on a **fixed the fixed debug port**.
+1. With the phone on **USB** to a computer that has the debug-bridge tools (and USB debugging allowed for that computer), open a fixed debug port (`<FIXED-PORT>`). The phone now also listens for the debug bridge on that **fixed port**.
 2. From the assistant computer, connect over the mesh: `<debug-bridge connect> <PHONE-1>.<YOUR-MESH>:<FIXED-PORT>` (or through a small local forwarder via the local proxy in userspace mode). Only computers whose debug-bridge key the phone already trusts can connect.
 3. **Tested:** the fixed-port link kept working over the mesh even after wireless debugging was switched OFF. **Untested:** whether it stays reachable once the cable is unplugged and the screen turns off, because in one trial the phone dropped off the mesh shortly after unplugging (see the battery limit in 4.4).
 4. **Limit:** the fixed port **does not survive a phone reboot**, and without a device modification it can't be made persistent. After a reboot, one USB session is needed again to open a fixed debug port (`<FIXED-PORT>`). **(Untested idea:** after a reboot, tap Wireless Debug ON so that a computer on the same Wi-Fi that was paired before can find the phone with the debug-bridge network discovery command, connect, and re-open a fixed debug port (`<FIXED-PORT>`) without a cable.)
-5. **Lock it down:** mesh access rules should let **only the assistant computer** reach the fixed debug port on phones. To close the port: return the debug bridge to USB-only over USB, or reboot the phone.
+5. **Lock it down:** a fixed debug port is open on **every network the phone joins**, including public Wi-Fi. Only computers whose debug-bridge key the phone already trusts can connect; any other computer only gets an "Allow?" prompt on the phone, so never approve a prompt you didn't expect. Keep that approval prompt on. Mesh access rules should let **only the assistant computer** reach the fixed debug port on phones. Close the port when you don't need it, for example before joining hotel or other public Wi-Fi. To close the port: return the debug bridge to USB-only over USB, or reboot the phone.
 
 #### R4.3 Phone screen viewer
 
@@ -774,7 +780,7 @@ Do these in order. Each step has **Do**, **Verify**, and **Undo**. Your AI agent
 1. Owner enables Developer options and **USB debugging** on the phone, plugs it into a computer with debug bridge, and taps **Allow** for that computer. If a **firewall prompt** appears on the computer, tap **Cancel**.
 2. The assistant builds the toggle app (section R4.1), installs it (install via the debug bridge), and grants the privileged write-settings permission once.
 3. Test ON/OFF with the phone **unlocked and on Wi-Fi**. Tick "Always allow on this network" on the first prompt.
-4. Run open a fixed debug port (`<FIXED-PORT>`). Connect from the assistant computer over the mesh and confirm a shell works.
+4. Open a fixed debug port (`<FIXED-PORT>`). Connect from the assistant computer over the mesh and confirm a shell works.
 5. Owner adds the two icons to the home screen and sets the mesh VPN battery to Unrestricted.
 6. Return any test-only settings (stay-awake while plugged in, Wi-Fi state) to their baseline values.
 
@@ -815,6 +821,12 @@ Do these in order. Each step has **Do**, **Verify**, and **Undo**. Your AI agent
 10. **e-ink browsers may omit Referer.** Make CSRF checks Origin/Host-based.
 11. **Virtual displays help with lid-closed use but can hide windows.** Make the real e-ink monitor the main display when it's plugged in.
 12. **Test on a temporary copy, then deploy, then restart only the changed task.**
+13. **Texts sync, cable first, then wireless.** Copy the phone's texts, picture messages and contacts read-only to the always-on server. Use the USB cable to the relay host first. When the phone is unplugged, use a fixed debug port over the private mesh. One USB session switches that port on; after a phone reboot, one more USB session is needed. A wireless link that stops answering is disconnected and reconnected automatically. Sync less often on the wireless route than on the cable.
+14. **Internet over USB (reverse tethering).** A phone plugged into the relay host can use that computer's internet connection over USB, including in airplane mode. While plugged in, the USB internet takes the phone's one VPN slot, so private-mesh addresses are reached through the relay host's mesh connection. Restart the helper if it stops, and make sure the debug-bridge server it depends on comes back after a restart.
+15. **Alert tiers.** Send urgent alerts (a code relay down, a suspected intrusion) right away by private push notification and email. Queue everything else for one daily summary. If a non-urgent problem stays down for several hours, send one combined email. Don't alert on a phone that is simply unplugged if another route still works.
+16. **Outside watcher.** Have the server ping an outside uptime service on a timer. If the server stops checking in, that outside service alerts the owner, so a dead server can't hide its own failure.
+17. **Recording and transcription.** The owner can start or stop recording, including a "record all" mode, from a button. Afterwards, pick the best audio source, trim silence, transcribe on the owner's own machines, and file the transcript with the audio. A guard checks that recording is really running when it was switched on. Apps the owner marked never-record are refused. Record only where everyone on the call agrees and the law where you live allows it.
+18. **Unplugged is not down.** Before alerting, check every route to a device (USB, wireless debug port, mesh). Alert only if none of them answers.
 
 ---
 
