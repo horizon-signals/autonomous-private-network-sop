@@ -31,7 +31,6 @@ An **APN** turns every computer, phone, tablet and screen you own into one priva
 - **Texts on every route:** your phone's texts sync to your private server over the USB cable, and over your private mesh when the phone is unplugged.
 - **Codes without touching the phone:** login codes reach your AI agent on their own, with backup paths if the phone's direct link is down.
 - **Internet over USB:** a phone plugged into your home computer can use that computer's internet, even in airplane mode.
-- **Alerts that match urgency:** urgent problems reach you right away by push and email; everything else waits for one daily summary.
 - **Calls recorded and transcribed:** calls you choose to record are saved, turned into text, and checked so you know recording really ran.
 
 ### You decide how far it goes: the discretion dial
