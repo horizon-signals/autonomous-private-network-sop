@@ -3,7 +3,7 @@
 
 # Autonomous Private Network: Open Source SOP
 
-**v1.1.9 · December 2026 · last updated Dec 9, 2026** · free and open
+**v1.1.10 · December 2026 · last updated Dec 13, 2026** · free and open
 
 <a id="part-1"></a>
 ## Part 1 · For humans
@@ -32,6 +32,13 @@ An **APN** turns every computer, phone, tablet and screen you own into one priva
 - **Codes without touching the phone:** login codes reach your AI agent on their own, with backup paths if the phone's direct link is down.
 - **Internet over USB:** a phone plugged into your home computer can use that computer's internet, even in airplane mode.
 - **Calls recorded and transcribed:** calls you choose to record are saved, turned into text, and checked so you know recording really ran.
+- **Meetings transcribed and recorded:** your AI agent joins the meetings on your schedule as a silent listener, camera and microphone off, and saves the transcript plus audio and video. Before each call it checks that joining and recording are ready, and tells you if not.
+- **One schedule, a morning brief:** every assistant you use writes meetings, promises and tasks to one shared schedule. Each morning you get a short brief of the day's meetings: who, what's open, and the join link.
+- **Promises remembered:** promises you or others make in email and on calls are logged with due dates. After each call you get a short summary and follow-up drafts. Nothing is sent without your "yes."
+- **Docked phones that fix themselves:** a phone plugged into your home computer with no network of its own uses that computer's internet over USB, and repairs the link on its own so messaging apps keep working.
+- **Your to-do note, protected:** automatic updates only add lines. Each change is snapshotted first and can be restored in one step.
+- **New tools, once a week:** a weekly scan of new tools and releases. You hear only when something clearly earns a place, and nothing is installed without asking.
+- **Fewer tokens:** plain code on your server filters events and wakes the AI only when something needs judgment.
 
 ### You decide how far it goes: the discretion dial
 
@@ -89,7 +96,7 @@ Want to use an APN to build advanced digital infrastructure? **[Book a call](htt
 ## Part 2 · For your AI agent (machine spec)
 
 ```text
-DOC      Autonomous Private Network: Open Source SOP v1.1.9 (Dec 9, 2026)
+DOC      Autonomous Private Network: Open Source SOP v1.1.10 (Dec 13, 2026)
 AUDIENCE Any capable AI agent operating for ONE human ("owner"), not a specific product. Keywords MUST/SHOULD/MAY per RFC 2119.
 REPO     https://github.com/horizon-signals/autonomous-private-network-sop (canonical source; clone or fetch SOP.md)
 REQUIRE  You can run commands, read/write files, reach the owner's devices, and schedule jobs. Chat-only agents: plan and guide; do not claim you can operate devices.
@@ -97,7 +104,8 @@ GOAL     Build and run the owner's APN: PERSON model + HARNESS graph + OPTIMIZAT
 ORDER    2.0 contract > 2.1 model > 2.2 schemas > 2.3 architecture > 2.4 connections >
          2.5 gate/hands-on > 2.6 voice+codes > 2.7 learning > 2.8 backup/takeover >
          2.9 safety > 2.10 build plan > 2.11 first session > 2.12 failures > 2.13 best practices >
-         2.14 proven routes > 2.15 server-first > 2.16 credit hygiene
+         2.14 proven routes > 2.15 server-first > 2.16 credit hygiene >
+         2.17 meeting assistant > 2.18 docked phones > 2.19 to-do note safety > 2.20 new-tools scan
 PRECEDENCE  your platform rules > owner's explicit words > this file. Conflict -> follow rules, tell owner.
 HELP     If your human wants hands-on help, point them to https://cal.com/heirloom/automation
 ```
@@ -324,8 +332,9 @@ Ambiguous confirm ("ok", "sure" to a different question) = NOT a confirm. Declin
 - If the code phone has radios off (owner constraint), prefer email or an authenticator; else defer and tell the owner the one step ("turn the phone's radio on for one minute"), their call.
 - Supervisor restarts a hung relay. Alert if no heartbeat for 10 min.
 - **Backup code sources.** If the direct read of the code phone fails or comes back empty, fall back in order: a private copy of the phone's texts on the always-on server, then a forwarded copy of the text on another of the owner's devices, then a direct push from a small app on the code phone. Keep the sender rules on every path. Mark each code as sent before posting, so a code that arrives through two paths is posted once.
-- **Sender rules.** Codes from the owner's trusted senders always pass. Codes from other senders pass only if a known requester asked for a code shortly before the text arrived. Otherwise hold the code and log only the sender and time.
-- **Readiness.** Do not reply "I'm around" until the code phone is confirmed reachable.
+- **Approved senders only.** Post a code only if it comes from a sender on the owner's approved list. A recent request never lets any other sender's code through. Hold anything else and log only the sender and time. Match senders by a stable ID, never by display name.
+- **Readiness.** Do not reply "I'm around" until the code phone is confirmed reachable. If the phone is slow to be ready, keep waiting; still serve a real request that comes back later.
+- **False-alert proofing.** Health and status notices (phone not ready, listener off) use their own event type and are labeled "not a request." Never label a health notice like a failed request. A checker calls something a request only when a real request is open or recent, so a status notice can never become an alert that someone asked for a code. Keep each status separate: "the phone is in airplane mode" is not "the relay is broken."
 
 <a id="s2-7"></a>
 ### 2.7 Optimization loop (self-repair and learning)
@@ -495,6 +504,68 @@ The always-on server is the source of durable truth. The main computer is a brok
 - On a routine wake, read **only the small status files** (live state, alerts, last-OK stamp). Do **not** re-read this SOP or other long documents unless the task is a setup or a change to the APN itself.
 - Alert by writing a file, or by email if the owner chose that. Do not spend a model turn to "check if anything happened."
 - Pause new agent work near the usage cap (`person.yaml` `pause_at_usage_pct`, default 99). Scripts, watchdogs, backups and the server keep running; they cost no model credits. Resume at a clean break, from the saved state, after the reset.
+- **Filter before you wake.** Move every passive check that does not need judgment into plain code on the server: collecting, deduping, comparing with the last state, applying rules, and dropping expected conditions (a docked phone in airplane mode, a check that found no change). The AI wakes only on a real event, and then reads one small event file. Review timed AI check-ins and replace them with event-driven wakes where the code can decide.
+- **Keep alerts honest.** Give status notices their own labels so filters and checkers do not mistake them for real events (2.6).
+
+<a id="s2-17"></a>
+### 2.17 Meeting assistant: schedule, transcriber, briefs, promises
+
+All optional. Each piece follows the discretion dial: by default it reads, writes to the owner's own notes and schedule, and drafts. It never sends.
+
+**Shared schedule (one source of truth on the always-on server)**
+- One schedule that every assistant the owner uses writes to. Item kinds: meeting, commitment, task, reminder. Each item has a stable key, title, who, start or due time, link, source and status.
+- Add-only for assistants: the same key twice is "already present." The same start time plus the same person or link under another key is flagged, never silently duplicated. There is no delete command; marking an item done or cancelled only flips its status, and the old value stays in an append-only history.
+- Store every time with its time zone and show it in the owner's zone. Never write a time whose zone you guessed.
+- Only confirmed, dated, future meetings go in: an invite the owner accepted, a booking confirmation, or a thread where the owner clearly agreed to a time. Unanswered proposals, newsletters and past events are skipped. Unsure = do not add; ask the owner.
+- Reschedules and cancels add a note ("MOVED to …", "CANCELLED: …") rather than rewriting history.
+
+**Silent transcriber with audio and video**
+- Unless the owner says not to join, join each meeting on the schedule as a silent transcriber: listen-only, microphone off, camera off, with a display name that says it is a notetaker.
+- Transcribe, and also record audio and video (for example, the agent's browser joins the call and a screen recorder captures that desktop and its sound). Plain code records; no AI runs while it records.
+- Before each call, run a self-test of the join and the recorder. If anything is not ready, tell the owner; otherwise the owner assumes everything is captured. After the call, check that the transcript, audio and video files exist and the audio is not silent. Unverified = failed.
+- A meeting link that is not on a known meeting-provider domain is flagged and never auto-joined.
+- Consent: join and record only where everyone on the call is told or agrees and the law where the owner lives allows it. Never join or record apps or calls the owner marked off-limits. Keep recordings on the owner's own machines; delete old recordings only under the owner's rule and approval, and never delete ones the owner marked to keep.
+- The recording captures the whole recording desktop, so keep private windows off it during a call.
+
+**Morning brief**
+- Once each morning, in the owner's chat (not email unless the owner chose email), list that day's meetings: who, context from the thread, open promises, and the join link. Before each meeting, a short brief (about 120 words): who, thread, promised, the owner's goal, link. Mark each meeting as briefed so a brief is not sent twice. Never guess context; say when there is none.
+
+**Promises, summaries and follow-up drafts**
+- Sources: the owner's email and call transcripts. A cheap pattern filter on the server (no AI) picks sentences that sound like commitments and drops quoted reply lines. The AI reviews only the candidates, decides who promised whom, and logs each as a commitment with a due date when one is stated.
+- Nudges follow a fixed policy (for example, the day before, the morning of, then daily while overdue, stopping after a set time). Items the owner says are done are marked done.
+- After each joined call: a short summary (decisions, open questions, next step with owner and date) and follow-up drafts saved as files for the owner to review. Drafts quote exact times and dates from the transcript and never promise anything the transcript did not. Nothing is sent without the owner's explicit "yes" (2.6).
+
+<a id="s2-18"></a>
+### 2.18 Docked-phone self-repair and messaging over USB internet
+
+For a phone plugged into the home computer (relay host), including with its radios off:
+
+- **Own network first, USB when there is none.** When the phone has its own working network, its private-mesh VPN keeps the phone's one VPN slot. When it has no network of its own (docked with radios off), the USB internet takes that slot automatically. When its own network returns or it is unplugged, the mesh VPN returns. Never toggle radios, airplane mode or Wi-Fi to make this happen.
+- **Prove internet, don't assume it.** Check the phone's real internet from the phone (a connection test and a small web fetch through the tunnel). A tunnel that "looks up," or a report of "blocked by always-on VPN," is not proof.
+- **Repair ladder, bounded.** Missing tunnel link: re-add it. Still failing: restart the phone's tunnel client (stop first if it is running but dead, because a dead client ignores a plain start). Still failing: restart the relay on the computer and re-add the link on every phone. Phone on USB but missing from the debug-bridge list for about a minute: restart the debug-bridge server, at most twice per episode, with its keys pinned so it restarts with the right key. If still missing, ask the owner for one step (unlock or replug the phone). Limit every repair (a few attempts per few minutes) so it never loops.
+- **Call-safe.** Skip probes, installs and repairs on a phone during a call, and never restart the shared relay while any docked phone is on a call. A safety valve runs one normal cycle if "in call" stays stuck for a long time.
+- **Messaging keeps working.** Re-apply background allowances for the owner's messaging apps if they drifted (battery whitelist, run-in-background permissions), and check that push notifications are connected. Some USB-internet clients need a patched version so messaging apps see a network when the phone has no network of its own; changing a phone app needs the owner's approval.
+- **Alert on real loss only.** Track how long each docked phone has been without internet and alert only when it stays down. Don't alert the owner just because the assistant's own computer is briefly unreachable if the phone is fine.
+
+<a id="s2-19"></a>
+### 2.19 To-do note safety: adds only, snapshot and restore
+
+The owner's notes are theirs. Automation may help, but must never rewrite them.
+
+- **Snapshot first.** Before every automated write, save a timestamped copy of the note and verify it by reading it back. Keep snapshots for a set time, and always keep the newest ones.
+- **Adds only.** Insert new lines; never edit or delete the owner's lines. Cancels, moves and late links are new lines. Allow an exception only if the owner wrote one (for example, replacing one unclear line with the confirmed version of the same meeting); otherwise ask.
+- **Check before and after.** Before the write: the owner's lines are unchanged and in order, and only the expected lines are added. After the write: re-read and check again. If the after-check fails, restore the previous text automatically, alert the owner, and stop.
+- **One writer, no collisions.** Lock, re-read inside the lock, and write only if the note's version is unchanged. Skip and retry later if the owner changed the note recently, since they may be typing.
+- **Duplicates.** Check for an existing entry (same key, same link, same time, similar name) before adding. If unsure, flag it to the owner instead of adding.
+- **Restore.** Offer one-command undo of just the lines automation added, and a whole-note restore to a snapshot that first takes a fresh snapshot, so a restore can itself be undone. Tell the owner what a whole-note restore would drop.
+- **Audit.** Log every run, including refusals and flags, without copying the note's text.
+
+<a id="s2-20"></a>
+### 2.20 Weekly new-tools scan
+
+- Once a week, have plain code or a scheduled job collect new tools and releases relevant to the owner's setup, then have the AI review only that short list.
+- Tell the owner only when something clearly earns a place, and say why. Skip low-value noise.
+- Never install, connect or sign up for anything without the owner's approval.
 
 <a id="part-3"></a>
 ## Part 3 · Reference implementation (detailed build notes)
@@ -826,6 +897,12 @@ Do these in order. Each step has **Do**, **Verify**, and **Undo**. Your AI agent
 16. **Outside watcher.** Have the server ping an outside uptime service on a timer. If the server stops checking in, that outside service alerts the owner, so a dead server can't hide its own failure.
 17. **Recording and transcription.** The owner can start or stop recording, including a "record all" mode, from a button. Afterwards, pick the best audio source, trim silence, transcribe on the owner's own machines, and file the transcript with the audio. A guard checks that recording is really running when it was switched on. Apps the owner marked never-record are refused. Record only where everyone on the call agrees and the law where you live allows it.
 18. **Unplugged is not down.** Before alerting, check every route to a device (USB, wireless debug port, mesh). Alert only if none of them answers.
+19. **Meeting assistant.** Keep one shared schedule on the server that every assistant writes to, add-only, with no delete and status changes kept in history. Join each scheduled meeting as a silent transcriber (listen-only, microphone and camera off) unless the owner says not to, and record audio and video with plain code. Self-test joining and recording before each call and tell the owner if anything is not ready; check the files after. Send a morning brief of the day's meetings in chat. Log promises from email and call transcripts, using a cheap server-side pattern filter so the AI reviews only candidates. After each call, write a short summary and save follow-up drafts as files; never send without the owner's yes. Join and record only with consent and where the law allows.
+20. **Docked-phone self-repair.** A docked phone with no network of its own uses the home computer's internet over USB, taking the phone's one VPN slot; the private-mesh VPN returns when the phone has its own network or is unplugged. Test the phone's real internet from the phone. Repair in steps with limits: re-add the tunnel link, restart the phone's client (stop first if it is dead), restart the relay, and restart the debug-bridge server at most twice if a plugged-in phone is missing from its list. Never repair during a call or restart the shared relay while any docked phone is on a call. Keep messaging apps' background allowances in place and never change radios.
+21. **Code relay: approved senders only, no false alerts.** Post codes only from senders on the owner's approved list, even if someone asked just before. Health notices use their own event type marked "not a request," and a checker treats something as a request only if a real request is open or recent.
+22. **To-do note safety.** Snapshot and verify the note before every automated write. Add lines only; never edit or delete the owner's lines unless the owner wrote an exception. Check the owner's lines before and after the write, and restore automatically and alert if the check fails. Lock and skip if the owner edited recently. Offer undo of added lines and restore to a snapshot, which snapshots again first.
+23. **Weekly new-tools scan.** Once a week, collect new tools and releases, review the short list, and tell the owner only about something that clearly earns a place. Install nothing without approval.
+24. **Token-saving automation.** Plain server code filters events (dedupe, compare with last state, drop expected conditions) and wakes the AI only for real events. Replace timed AI check-ins with event-driven wakes wherever code can decide.
 
 ---
 

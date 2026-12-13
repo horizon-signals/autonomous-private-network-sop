@@ -4,6 +4,7 @@
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.10 | Dec 13, 2026 | SOP updated to match the website (v1.1.10): meeting transcriber with audio and video, shared schedule and morning brief, promise tracking with call summaries and follow-up drafts, docked-phone self-repair over USB internet, code relay limited to approved senders with false-alert proofing, adds-only to-do note safety with snapshot and restore, weekly new-tools scan, token-saving event filtering. |
 | 1.1.9 | Dec 9, 2026 | SOP updated to match the website: Disclaimer now before the closing call line; "Start in one sentence" is clickable on the website; removed the "Alerts that match urgency" bullet. |
 | 1.1.9 | Dec 9, 2026 | SOP updated to match the website (v1.1.9): new bottom call-to-action wording, new content on texts sync, code relay, USB internet, alerts and recording. Fixed the `llms.txt` links, which pointed to files that are not in this repository. |
 | 1.1.8 | Dec 6, 2026 | Public release of this repository and the website. The site footer What's new link points here. Matches the website (v1.1.8). |
@@ -18,6 +19,7 @@ The SOP is a living document. The website and its downloads regenerate from the 
 
 | Version | Date | Changes |
 |---|---|---|
+| 1.1.10 | Dec 13, 2026 | Content update, same look. Added what the APN now does: a silent meeting transcriber that also records audio and video, a shared schedule with a morning meeting brief, promise tracking with call summaries and follow-up drafts, docked-phone self-repair and messaging over the home computer's USB internet, code relay limited to approved senders with false-alert proofing, adds-only to-do note safety with snapshot and restore, a weekly new-tools scan, and token-saving where server code filters events before waking the AI. Agent sections 2.17 to 2.20 and reference items 19 to 24 added. |
 | 1.1.9 | Dec 9, 2026 | Order: the Disclaimer now comes before the closing line "Want to use an APN to build advanced digital infrastructure? Book a call", at the end of Part 1 and at the bottom of the page. The "Start in one sentence" line is clickable: it offers Download PDF, Download for your AI agent (.md), Copy the starter prompt, and Connect Your AI. Removed the "Alerts that match urgency" bullet from What it enables. |
 | 1.1.9 | Dec 9, 2026 | Content update, same look. Bottom call-to-action now reads "Want to use an APN to build advanced digital infrastructure?" with the Book a call link. Added what the APN now does: texts sync over cable or wireless, login-code relay with backup sources, internet over USB, alert tiers with an outside watcher, and call recording and transcription. Added a safety note on fixed debug ports and public Wi-Fi. Fixed two wording slips in the fixed-port section. |
 | 1.1.8 | Dec 6, 2026 | Public release. The What's new footer link points to the public repository changelog. |
