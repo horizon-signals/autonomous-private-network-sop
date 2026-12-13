@@ -3,7 +3,7 @@
 
 # Autonomous Private Network: Open Source SOP
 
-**v1.1.10 · December 2026 · last updated Dec 13, 2026** · free and open
+**v1.1.11 · December 2026 · last updated Dec 13, 2026** · free and open
 
 <a id="part-1"></a>
 ## Part 1 · For humans
@@ -38,7 +38,8 @@ An **APN** turns every computer, phone, tablet and screen you own into one priva
 - **Docked phones that fix themselves:** a phone plugged into your home computer with no network of its own uses that computer's internet over USB, and repairs the link on its own so messaging apps keep working.
 - **Your to-do note, protected:** automatic updates only add lines. Each change is snapshotted first and can be restored in one step.
 - **New tools, once a week:** a weekly scan of new tools and releases. You hear only when something clearly earns a place, and nothing is installed without asking.
-- **Fewer tokens:** plain code on your server filters events and wakes the AI only when something needs judgment.
+- **Fewer tokens:** plain code on your server filters events and wakes the AI only when something needs judgment. An outage is reported once, then once a day while it lasts, plus one notice when it recovers. Meeting briefs and promise reminders go out only when something is due.
+- **Recurring dates on your to-do note:** recurring observance dates from a public almanac are added to your to-do note by plain code, only the next one at a time, adds-only with a snapshot, a lock and a re-read.
 
 ### You decide how far it goes: the discretion dial
 
@@ -96,7 +97,7 @@ Want to use an APN to build advanced digital infrastructure? **[Book a call](htt
 ## Part 2 · For your AI agent (machine spec)
 
 ```text
-DOC      Autonomous Private Network: Open Source SOP v1.1.10 (Dec 13, 2026)
+DOC      Autonomous Private Network: Open Source SOP v1.1.11 (Dec 13, 2026)
 AUDIENCE Any capable AI agent operating for ONE human ("owner"), not a specific product. Keywords MUST/SHOULD/MAY per RFC 2119.
 REPO     https://github.com/horizon-signals/autonomous-private-network-sop (canonical source; clone or fetch SOP.md)
 REQUIRE  You can run commands, read/write files, reach the owner's devices, and schedule jobs. Chat-only agents: plan and guide; do not claim you can operate devices.
@@ -567,6 +568,33 @@ The owner's notes are theirs. Automation may help, but must never rewrite them.
 - Tell the owner only when something clearly earns a place, and say why. Skip low-value noise.
 - Never install, connect or sign up for anything without the owner's approval.
 
+<a id="s2-21"></a>
+### 2.21 Token-saving server gates (quieter alerts, fewer wakes)
+
+Plain code on the server and the assistant computer decides what deserves an AI wake. Each gate has a one-line off switch and an undo.
+
+- **Outage alerts once.** When something goes down, tell the owner (or wake the AI) once. While it stays down, send at most one reminder a day, not a repeat every couple of hours. When it comes back, send exactly one recovered notice. Keep the state per incident key so repeats are dropped.
+- **Standby flip-flops.** When a standby host takes over only because the main computer naps briefly, do not report each takeover and handback. Report it only after the takeover has lasted a long time (for example 14 hours of continuous takeover). A short silence right after the main computer wakes is not an outage either; wait a set time (for example 30 minutes) before alerting.
+- **Relay health pings stay local.** A health ping from the code relay (phone not ready, listener off) with no real request open is written to the server log and does not wake the AI. If a real request is open, the ping goes through as before, and a request that comes back later is still served (2.6).
+- **Expected states are not outages.** A phone docked on the home computer in airplane mode is off the private mesh by design. If a fresh reading shows airplane mode, the mesh watchdog counts the phone as expected and does not alert. If the reading is stale, alert as usual.
+- **Schedule gate.** A plain-code job on the server checks the shared schedule every few minutes. It wakes the AI for a pre-meeting brief or a promise reminder only when one is due, and for the morning brief only when today has a meeting or a reminder is due. Nothing due means nothing sent. Signal each brief once, each reminder at most once per few hours, and the morning brief once a day. The job only reads the schedule; it never writes the note or touches a device. Watch the gate itself with a dead-man check so a silent gate is noticed.
+
+<a id="s2-22"></a>
+### 2.22 Recurring dates on the to-do note (plain code, adds only)
+
+- A scheduled plain-code job (no AI) reads recurring observance dates and their times from a public almanac for the owner's location, and cross-checks the computed times with an independent astronomical calculation.
+- It keeps only the next occurrence on the owner's to-do note: one line on the day before and one line on the day after, under that day's heading. It adds the next occurrence only after the previous one's end time has passed, and keeps a ledger so a line the owner removed is never re-added.
+- It follows the to-do note safety rules in 2.19: snapshot before every write, adds only, the same write lock as other note writers, re-read inside the lock and write only if the note's version is unchanged, skip if the owner edited recently, check for duplicates, and re-read after the write with automatic restore if the check fails.
+- It never sends mail or alerts and never touches a device. Errors go to its log. Offer a per-occurrence undo that removes only the lines it added.
+
+<a id="s2-23"></a>
+### 2.23 Backup publisher guard (no double posts)
+
+- When the always-on server is the primary publisher of a scheduled post and a hosted automation (for example GitHub Actions) is the backup, the backup may not know what the primary already published, because its own saved state can lag behind.
+- Before posting, the backup reads the live public status file (for example `status.json`) and compares its date and session with the slot it is about to publish. If the live site already shows that slot, the backup does nothing: no claim, no post, no state commit.
+- If the status file cannot be read, do not treat the slot as published; fall back to the slot's claim and history checks, so a missed slot is still covered.
+- Keep the publishing logic unchanged; the guard only decides whether to run. Test that a slot the primary already published is skipped, and run the test suite before switching the backup on.
+
 <a id="part-3"></a>
 ## Part 3 · Reference implementation (detailed build notes)
 
@@ -903,6 +931,9 @@ Do these in order. Each step has **Do**, **Verify**, and **Undo**. Your AI agent
 22. **To-do note safety.** Snapshot and verify the note before every automated write. Add lines only; never edit or delete the owner's lines unless the owner wrote an exception. Check the owner's lines before and after the write, and restore automatically and alert if the check fails. Lock and skip if the owner edited recently. Offer undo of added lines and restore to a snapshot, which snapshots again first.
 23. **Weekly new-tools scan.** Once a week, collect new tools and releases, review the short list, and tell the owner only about something that clearly earns a place. Install nothing without approval.
 24. **Token-saving automation.** Plain server code filters events (dedupe, compare with last state, drop expected conditions) and wakes the AI only for real events. Replace timed AI check-ins with event-driven wakes wherever code can decide.
+25. **Token-saving server gates.** Report an outage once, then one reminder a day while it lasts, plus one recovered notice. Ignore short standby takeovers caused by the main computer napping until they last about 14 hours. Log relay health pings on the server unless a real request is open. Count a docked phone in airplane mode as expected on the private mesh. Use a plain-code schedule gate that wakes the AI for meeting briefs and promise reminders only when something is due.
+26. **Recurring dates on the to-do note.** Plain code reads recurring observance dates from a public almanac and keeps only the next occurrence on the to-do note, adding it after the previous one's end time passes. Adds only, with snapshot, lock, re-read and duplicate checks (2.19).
+27. **Backup publisher guard.** A backup publisher (for example hosted automation) checks the live status file first and does nothing if the primary server already published that slot, so nothing is posted twice. If the status file cannot be read, rely on the slot's claim and history checks.
 
 ---
 

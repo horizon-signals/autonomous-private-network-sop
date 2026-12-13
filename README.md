@@ -18,6 +18,8 @@ If you use an AI agent that can run commands and reach your devices, start here:
 
 A chat-only assistant can still read the SOP and guide you; it cannot operate devices.
 
+New in v1.1.11 (Dec 13, 2026): token-saving server gates that keep alerts quiet and wake the AI only when something is due, recurring dates from a public almanac added to the to-do note by plain code (adds only), and a backup publisher guard that checks the live status file first so it never posts twice. See sections 2.21 to 2.23 of [`SOP.md`](SOP.md).
+
 Copy the files in [`templates/`](templates/) into your own **private** working copy. Fill in the placeholders there. Never put live maps, keys, tokens, hostnames, or personal details in a public fork.
 
 ### Templates
